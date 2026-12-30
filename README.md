@@ -74,6 +74,7 @@ Portfolio/
 
 ## Contact
 
+- **Email:** jithendravishnu54@gmail.com
 - **GitHub:** https://github.com/Jithendra54
 - **LinkedIn:** https://www.linkedin.com/in/jithendra-vishnu-a48143313/
 
