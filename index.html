@@ -3,70 +3,220 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f8fc">
-  <meta name="description" content="Portfolio of Jithendra Vishnu, Computer Science and Engineering graduate. Projects in web development and cybersecurity research.">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Jithendra Vishnu — software developer building web applications, cloud systems, and AI tools. B.E. Computer Science graduate, currently at Alignerr.">
   <meta name="author" content="Jithendra Vishnu">
-  <title>Jithendra Vishnu — Software & Systems</title>
+  <title>Jithendra Vishnu — Software Developer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090a0d'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='700' font-size='36' text-anchor='middle' fill='%23f3f1ec'%3EJ%3C/text%3E%3Ccircle cx='50' cy='48' r='6' fill='%23f2653a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
-  <div class="ambient-orb orb-one" aria-hidden="true"></div><div class="ambient-orb orb-two" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
-  <header><nav class="wrap" aria-label="Main navigation">
-    <a class="brand" href="#top">Jithendra<b>.</b></a>
-    <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Focus</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div>
-  </nav></header>
-  <main class="wrap" id="main">
-    <div class="hero hero-text-only" id="top"><div class="hero-copy">
-      <div class="eyebrow">Computer Science & Engineering · 2026</div>
-      <h1>Building useful things<br>with <em>code and curiosity.</em></h1>
-      <p class="intro">I’m Jithendra Vishnu, a Computer Science and Engineering graduate from the Central University of Jammu. I build software projects and explore how applications, cloud systems, and cybersecurity work in practice.</p>
-      <div class="buttons"><a class="button primary" href="#projects">✨ Explore my work ↓</a><a class="button" href="https://www.linkedin.com/in/jithendra-vishnu-a48143313" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="button" href="https://github.com/Jithendra54" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-      <div class="availability"><span class="dot"></span> Open to entry-level opportunities</div>
-    </div></div>
-    <section id="about">
-      <div class="label">01 / About</div><h2>👋 Learning by building.</h2>
-      <p class="about">I completed a B.Tech in Computer Science and Engineering at the Central University of Jammu in 2026. I’m interested in practical software engineering, web development, cloud and IT infrastructure, and cybersecurity. My portfolio focuses on projects and experiments that help me turn technical concepts into working implementations.</p>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header id="site-header">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Jithendra<span>.</span></a>
+      <div class="links" id="nav-links">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">Stack</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-right">
+        <span class="status"><i aria-hidden="true"></i>Open to roles</span>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-label="Introduction">
+      <div class="hero-main">
+        <p class="kicker"><span class="slash" aria-hidden="true">//</span> Software Developer · Hyderabad, India</p>
+        <h1>Building practical<br>software for the<br><span class="accent">web &amp; AI era.</span></h1>
+        <p class="hero-copy">I’m Jithendra Vishnu, a Computer Science graduate from the Central University of Jammu. I currently evaluate AI coding assistants at Alignerr, and previously built cloud deployment and storage solutions at Corizo Edutech with Wipro.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="#work">Selected work <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/jithendra-vishnu-a48143313" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/Jithendra54" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <aside class="hero-spec" aria-label="Profile at a glance">
+        <div class="monogram" aria-hidden="true">JV<span class="accent">.</span></div>
+        <div class="spec-stats">
+          <div><strong>06</strong><span>Projects shipped</span></div>
+          <div><strong>09</strong><span>Public repos</span></div>
+          <div><strong>’26</strong><span>CS graduate</span></div>
+        </div>
+        <dl>
+          <div><dt>Now</dt><dd>Software Developer, Alignerr</dd></div>
+          <div><dt>Before</dt><dd>Cloud Intern, Corizo × Wipro</dd></div>
+          <div><dt>Degree</dt><dd>B.E. Computer Science · CUJ ’26</dd></div>
+          <div><dt>Based</dt><dd>Hyderabad, India</dd></div>
+        </dl>
+        <p class="spec-foot"><span class="dot" aria-hidden="true"></span>Open to entry-level opportunities</p>
+      </aside>
     </section>
-    <section id="projects">
-      <div class="label">02 / Selected work</div><h2>🛠️ Explore what I’ve built.</h2><p class="about">Open a project preview to explore its purpose, key features, and available demo options—not just the source code.</p>
-      <p class="status" id="status" aria-live="polite">Loading public repositories…</p>
-      <div class="grid" id="projects-grid">
-        <article class="card"><div class="label">Web development</div><h3>C Forge — Online C Compiler</h3><p>A browser-based C coding experience for writing programs, compiling, and viewing output.</p><div class="meta"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><p style="margin:18px 0 0"><a href="https://github.com/Jithendra54/Online_C-compiler" target="_blank" rel="noreferrer">View repository ↗</a></p></article>
-        <article class="card"><div class="label">Cybersecurity research</div><h3>Network Intrusion Detection Robustness</h3><p>An offline research project studying feature-space robustness for supervised network intrusion classifiers using UNSW-NB15.</p><div class="meta"><span>Python</span><span>Machine learning</span><span>Research</span></div><p style="margin:18px 0 0"><a href="https://github.com/Jithendra54/nids-robustness-study" target="_blank" rel="noreferrer">View repository ↗</a></p></article>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>JavaScript</span><i>◆</i><span>TypeScript</span><i>◆</i><span>Python</span><i>◆</i><span>React</span><i>◆</i><span>Three.js</span><i>◆</i><span>Kotlin</span><i>◆</i><span>Cloud Infrastructure</span><i>◆</i><span>MySQL</span><i>◆</i><span>MongoDB</span><i>◆</i><span>Streamlit</span><i>◆</i><span>OpenGL ES</span><i>◆</i>
+        <span>JavaScript</span><i>◆</i><span>TypeScript</span><i>◆</i><span>Python</span><i>◆</i><span>React</span><i>◆</i><span>Three.js</span><i>◆</i><span>Kotlin</span><i>◆</i><span>Cloud Infrastructure</span><i>◆</i><span>MySQL</span><i>◆</i><span>MongoDB</span><i>◆</i><span>Streamlit</span><i>◆</i><span>OpenGL ES</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="section wrap" id="about">
+      <div class="section-head">
+        <p class="index">01 / What I do</p>
+        <h2>From idea to shipped product.</h2>
+      </div>
+      <div class="columns-3">
+        <article class="column">
+          <div class="col-top">
+            <span class="col-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M8 7L3 12l5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+            </span>
+            <span class="col-num">01</span>
+          </div>
+          <h3>Web &amp; interactive apps</h3>
+          <p>Responsive interfaces, browser-based developer tools, and 3D experiences built with JavaScript, TypeScript, React, and Three.js.</p>
+        </article>
+        <article class="column">
+          <div class="col-top">
+            <span class="col-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.5 1.5A3.5 3.5 0 0117 18H7z"/><path d="M9 21h6M12 14v4"/></svg>
+            </span>
+            <span class="col-num">02</span>
+          </div>
+          <h3>Cloud &amp; systems</h3>
+          <p>Deployment and storage solutions, database integration, and infrastructure setup — shaped by hands-on work at Corizo Edutech with Wipro.</p>
+        </article>
+        <article class="column">
+          <div class="col-top">
+            <span class="col-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M12 3l7 3v6c0 4.2-2.8 7.4-7 9-4.2-1.6-7-4.8-7-9V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+            </span>
+            <span class="col-num">03</span>
+          </div>
+          <h3>AI evaluation &amp; security</h3>
+          <p>Testing AI coding assistants on real engineering tasks, alongside offline machine-learning research on intrusion-detection robustness.</p>
+        </article>
       </div>
     </section>
-    <section id="skills">
-      <div class="label">03 / Technical focus</div><h2>💡 Areas I’m developing.</h2>
-      <p class="about">My learning spans application development and core IT concepts. The skills below reflect areas of study and project work, not a claim of professional proficiency in every tool.</p>
-      <div class="chips"><span class="chip">C programming</span><span class="chip">HTML · CSS · JavaScript</span><span class="chip">Python</span><span class="chip">Machine learning fundamentals</span><span class="chip">Cybersecurity</span><span class="chip">Cloud computing</span><span class="chip">Operating systems</span><span class="chip">Computer networks</span><span class="chip">Databases</span><span class="chip">Git & GitHub</span></div>
-    </section>
-    <section id="certifications">
-      <div class="label">04 / Learning & credentials</div>
-      <h2>🏅 Certifications & training</h2>
-      <p class="about">Credentials are shown beside their descriptions for easy browsing. I have removed the profile portrait from the homepage. To display scans of your actual certificates here, those image files need to be available; I will not substitute invented certificate images.</p>
-      <div class="grid cert-grid">
-        <article class="card cert-card"><div class="credential-mark" aria-hidden="true">🎓</div><div class="label">Computer science</div><h3>CS50 — Introduction to Computer Science</h3><p>Harvard University · Programming, algorithms, and computer science fundamentals.</p><div class="meta"><span>Course certificate</span></div><p class="cert-link"><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noreferrer">Course details ↗</a></p></article>
-        <article class="card cert-card"><div class="credential-mark" aria-hidden="true">🌐</div><div class="label">Web development</div><h3>Legacy Responsive Web Design V8</h3><p>freeCodeCamp · Responsive layouts and front-end web development.</p><div class="meta"><span>Web development</span></div><p class="cert-link"><a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noreferrer">Course details ↗</a></p></article>
-        <article class="card cert-card"><div class="credential-mark" aria-hidden="true">🗄️</div><div class="label">Database</div><h3>Introduction to MongoDB</h3><p>Introduction to document databases and MongoDB fundamentals.</p><div class="meta"><span>Database fundamentals</span></div><p class="cert-link"><a href="https://learn.mongodb.com/" target="_blank" rel="noreferrer">Learning portal ↗</a></p></article>
-        <article class="card cert-card"><div class="credential-mark" aria-hidden="true">📊</div><div class="label">Analytics</div><h3>Google Analytics Individual Qualification</h3><p>Analytics learning and assessment credential.</p><div class="meta"><span>Analytics</span></div><p class="cert-link"><a href="https://skillshop.withgoogle.com/" target="_blank" rel="noreferrer">Google Skillshop ↗</a></p></article>
-        <article class="card cert-card"><div class="credential-mark" aria-hidden="true">📈</div><div class="label">Job simulation</div><h3>Deloitte Australia — Data Analytics Job Simulation</h3><p>Practical simulation covering data analytics tasks and business problem-solving.</p><div class="meta"><span>Job simulation</span></div><p class="cert-link"><a href="https://www.theforage.com/" target="_blank" rel="noreferrer">Forage simulations ↗</a></p></article>
-        <article class="card cert-card"><div class="credential-mark" aria-hidden="true">🏛️</div><div class="label">Workshop</div><h3>IIT Ropar Workshop</h3><p>Workshop certificate. The exact workshop title and date can be added from the original credential.</p><div class="meta"><span>Workshop</span></div></article>
-        <article class="card cert-card"><div class="credential-mark" aria-hidden="true">📘</div><div class="label">Training</div><h3>Corizo Training Certificate</h3><p>Training certificate. The exact program title and date can be added from the original credential.</p><div class="meta"><span>Training</span></div></article>
+
+    <section class="section wrap" id="work">
+      <div class="section-head">
+        <p class="index">02 / Selected work</p>
+        <div>
+          <h2>Things I’ve built.</h2>
+          <p class="lead">Six projects I’ve shipped — tools, games, and research. Try them live or read the source.</p>
+        </div>
       </div>
-      <div class="buttons"><a class="button primary" href="https://www.linkedin.com/in/jithendra-vishnu-a48143313" target="_blank" rel="noreferrer">🔗 View LinkedIn credentials</a></div>
+      <div class="work-grid" id="work-list">
+        <!-- Curated projects are rendered from script.js with live GitHub metadata -->
+      </div>
+      <div class="section-foot">
+        <p class="status-line" id="status" aria-live="polite">Loading repositories…</p>
+        <a class="text-link" href="https://github.com/Jithendra54?tab=repositories" target="_blank" rel="noreferrer">All public repositories <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
-    <section id="contact">
-      <div class="label">05 / Contact</div><h2>✉️ Let’s connect.</h2>
-      <p class="about">I’m interested in entry-level opportunities and collaborations related to software development, IT systems, cloud, and cybersecurity.</p>
-      <div class="buttons"><a class="button primary" href="https://www.linkedin.com/in/jithendra-vishnu-a48143313" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a class="button" href="https://github.com/Jithendra54" target="_blank" rel="noreferrer">Browse GitHub ↗</a></div>
-      <div class="contact-line"><span>GitHub: <a href="https://github.com/Jithendra54" target="_blank" rel="noreferrer">@Jithendra54</a></span><span>·</span><span>LinkedIn: <a href="https://www.linkedin.com/in/jithendra-vishnu-a48143313" target="_blank" rel="noreferrer">Profile</a></span></div>
+
+    <section class="section wrap" id="experience">
+      <div class="section-head">
+        <p class="index">03 / Experience</p>
+        <h2>Where I’ve worked.</h2>
+      </div>
+      <div class="rows">
+        <article class="row">
+          <p class="row-date">Nov 2026 — Present</p>
+          <div class="row-body">
+            <h3>Software Developer — AI Coding Assistant Evaluation</h3>
+            <p class="row-org">Alignerr <span>·</span> Part-time</p>
+            <p>Evaluating AI-powered coding assistants through practical software development tasks and open-source projects.</p>
+          </div>
+        </article>
+        <article class="row">
+          <p class="row-date">Jun 2025 — Nov 2025</p>
+          <div class="row-body">
+            <h3>Cloud Infrastructure Intern</h3>
+            <p class="row-org">Corizo Edutech Private Limited <span>·</span> In collaboration with Wipro · Bengaluru</p>
+            <p>Built deployment and storage solutions using cloud services and contributed to cloud infrastructure setup.</p>
+          </div>
+        </article>
+        <article class="row">
+          <p class="row-date">2022 — 2026</p>
+          <div class="row-body">
+            <h3>Bachelor of Engineering — Computer Science</h3>
+            <p class="row-org">Central University of Jammu <span>·</span> Jammu, India</p>
+            <p>Focused on software engineering, web technologies, databases, networks, and cybersecurity.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="stack">
+      <div class="section-head">
+        <p class="index">04 / Stack</p>
+        <h2>What I work with.</h2>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-col">
+          <h3>Languages</h3>
+          <ul><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>C</li><li>SQL / MySQL</li></ul>
+        </div>
+        <div class="stack-col">
+          <h3>Frontend</h3>
+          <ul><li>HTML5 &amp; CSS3</li><li>React</li><li>Three.js</li><li>Jetpack Compose</li><li>Responsive UI</li></ul>
+        </div>
+        <div class="stack-col">
+          <h3>Backend &amp; data</h3>
+          <ul><li>MongoDB</li><li>Streamlit</li><li>Judge0 CE API</li><li>MedlinePlus API</li><li>Tableau</li></ul>
+        </div>
+        <div class="stack-col">
+          <h3>Tools &amp; platform</h3>
+          <ul><li>Git &amp; GitHub</li><li>Vite</li><li>Cloud deployment</li><li>OpenGL ES 3.0</li><li>GitHub Actions</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="credentials">
+      <div class="section-head">
+        <p class="index">05 / Credentials</p>
+        <div>
+          <h2>Certifications &amp; training.</h2>
+          <p class="lead">Verified credentials from LinkedIn. Open any certificate to check the original record.</p>
+        </div>
+      </div>
+      <div class="cert-table" id="cert-table"></div>
+      <div class="section-foot">
+        <a class="text-link" href="https://www.linkedin.com/in/jithendra-vishnu-a48143313/details/certifications/" target="_blank" rel="noreferrer">Full list on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
   </main>
-  <div class="preview-modal" id="preview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="preview-title"><div class="preview-backdrop" data-close-preview></div><div class="preview-window"><div class="preview-topbar"><div class="browser-dots"><i></i><i></i><i></i></div><span id="preview-url">Project preview</span><button class="preview-close" type="button" aria-label="Close preview" data-close-preview>×</button></div><div class="preview-content" id="preview-content"></div></div></div>
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
-  <footer class="wrap"><span>© <span id="year">2026</span> Jithendra Vishnu</span><span>Designed and maintained by Jithendra Vishnu</span></footer>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="index">06 / Contact</p>
+      <h2>Let’s build<br>something useful<span class="accent">.</span></h2>
+      <div class="actions">
+        <a class="btn btn-accent" href="https://www.linkedin.com/in/jithendra-vishnu-a48143313" target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/Jithendra54" target="_blank" rel="noreferrer">Browse GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Jithendra Vishnu</span>
+        <span>Hyderabad, India · Open to entry-level opportunities</span>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
   <script src="./script.js" defer></script>
 </body>
 </html>

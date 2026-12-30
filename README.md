@@ -1,64 +1,50 @@
 # Jithendra Vishnu — Portfolio
 
-A personal portfolio website showcasing my background in Computer Science and Engineering, selected projects, technical interests, learning credentials, and contact links.
+A dark editorial portfolio for my work as a software developer: web apps, 3D browser games, an Android racing game, AI tooling, and security research.
 
-🌐 **Live portfolio:** [Open website](https://jithendra54.github.io/Portfolio/)  
+🌐 **Live portfolio:** [jithendra54.github.io/Portfolio](https://jithendra54.github.io/Portfolio/)  
 💻 **GitHub:** [Jithendra54](https://github.com/Jithendra54)  
 🔗 **LinkedIn:** [Jithendra Vishnu](https://www.linkedin.com/in/jithendra-vishnu-a48143313/)
 
----
-
 ## About
 
-I am a 2026 Computer Science and Engineering graduate from the Central University of Jammu. I am interested in software development, web technologies, cloud and IT systems, and cybersecurity.
-
-This website is designed as a single-page portfolio with clear navigation and responsive layouts.
+I'm a 2026 Computer Science graduate from the Central University of Jammu. I currently work part-time at **Alignerr** evaluating AI coding assistants, and previously built cloud deployment and storage solutions at **Corizo Edutech** in collaboration with **Wipro**. Based in Hyderabad, India, and open to entry-level software roles.
 
 ## Website sections
 
-- **About:** Education and professional interests.
-- **Selected work:** Project summaries and links to source repositories.
-- **Technical focus:** Technologies and subject areas I am developing.
-- **Certifications & training:** A summary of learning credentials and training.
-- **Contact:** Links to GitHub and LinkedIn.
+- **Hero:** Current role, background snapshot, and quick stats.
+- **What I do:** Web & interactive apps, cloud & systems, AI evaluation & security.
+- **Selected work:** Six project cards with cover art, one-line summaries, tags, live/source links, and live GitHub metadata (stars, public repo count).
+- **Experience:** Alignerr, Corizo Edutech × Wipro, and education.
+- **Stack:** Languages, frontend, backend & data, tools & platform.
+- **Credentials:** Verified certifications with links to the original records.
+- **Contact:** LinkedIn and GitHub.
 
 ## Featured projects
 
-| Project | Description | Technologies |
+| Project | One-liner | Technologies |
 |---|---|---|
-| [C Forge — Online C Compiler](https://github.com/Jithendra54/Online_C-compiler) | Browser-based interface for writing C programs and viewing compiler output. | HTML, CSS, JavaScript |
-| [Network Intrusion Detection Robustness Study](https://github.com/Jithendra54/nids-robustness-study) | Preliminary study of feature-space robustness for supervised network intrusion classifiers using UNSW-NB15. | Python, pandas, NumPy, scikit-learn |
-| [CareGuide — AI Medical Chatbot](https://github.com/Jithendra54/Ai-Medical-Chatbot) | Browser-based informational chatbot experiment using WebLLM. It is not a diagnostic tool. | JavaScript, WebLLM, Vite |
+| [Apex Neon — 3D Street Racing](https://github.com/Jithendra54/car-game) | Neon-soaked 3D street racing, natively on Android. | Kotlin, Jetpack Compose, OpenGL ES 3.0 |
+| [C Forge — Online C Compiler](https://github.com/Jithendra54/Online_C-compiler) | Write, compile, and run C right in the browser. | HTML, CSS, JavaScript, Vite, Judge0 CE |
+| [Mountain Pass](https://github.com/Jithendra54/mountain-pass) | A monsoon hill-road driving game in your browser. | Three.js, JavaScript, ES Modules |
+| [CareGuide — Health Info Chatbot](https://github.com/Jithendra54/Ai-Medical-Chatbot) | Trusted health answers, with sources attached. | Python, Streamlit, MedlinePlus API |
+| [Block Runner Arena](https://github.com/Jithendra54/block-runner-arena) | A fast offline runner you can install as an app. | React, TypeScript, Vite, Canvas |
+| [NIDS Robustness Study](https://github.com/Jithendra54/nids-robustness-study) | How easily can evasion fool an intrusion detector? | Python, scikit-learn, UNSW-NB15 |
 
 ## Built with
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- GitHub Pages for hosting
-- GitHub Actions and the GitHub API for repository-related functionality
+- Semantic HTML5 and hand-written CSS (dark editorial design system, responsive, reduced-motion support)
+- Vanilla JavaScript — project and credential rendering, GitHub API sync, scroll reveals, mobile nav, hero spotlight
+- Space Grotesk, Inter, and IBM Plex Mono via Google Fonts (non-blocking load with system fallbacks)
+- GitHub Pages + GitHub Actions for deployment
 
 ## Run locally
 
-This is a static website. No package installation or build step is required.
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Jithendra54/Portfolio.git
-   ```
-
-2. Open the project folder:
-
-   ```bash
-   cd Portfolio
-   ```
-
-3. Open `index.html` in a browser.
-
-For a local development server, you can use the VS Code Live Server extension or Python:
+No build step or dependencies. Open `index.html`, or serve the folder:
 
 ```bash
+git clone https://github.com/Jithendra54/Portfolio.git
+cd Portfolio
 python -m http.server 8000
 ```
 
@@ -66,13 +52,7 @@ Then visit [http://localhost:8000](http://localhost:8000).
 
 ## Deployment
 
-The site is intended for static hosting with GitHub Pages.
-
-1. Push the website files to the `main` branch.
-2. Open the repository's **Settings → Pages**.
-3. Select **Deploy from a branch**.
-4. Choose `main` and the repository root (`/`), then save.
-5. Wait for the GitHub Pages deployment to complete.
+Pushes to `main` deploy automatically through `.github/workflows/pages.yml` (GitHub Pages).
 
 ## Repository structure
 
@@ -81,6 +61,14 @@ Portfolio/
 ├── index.html
 ├── styles.css
 ├── script.js
+├── assets/
+│   ├── car_hero.jpg
+│   ├── work-cforge.png
+│   ├── work-mountain-pass.svg
+│   ├── work-careguide.svg
+│   ├── work-block-runner.svg
+│   └── work-nids.svg
+├── .github/workflows/pages.yml
 └── README.md
 ```
 

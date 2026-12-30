@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Mountain Pass — hill road driving game">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060a11"/>
+      <stop offset=".5" stop-color="#0f1c2a"/>
+      <stop offset="1" stop-color="#1b3342"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11161d"/>
+      <stop offset="1" stop-color="#070a0e"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb7c4" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8fb7c4" stop-opacity=".22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".72" cy=".42" r=".45">
+      <stop offset="0" stop-color="#f2653a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#f2653a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3d8" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#ffd48a" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffd48a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#sky)"/>
+  <circle cx="920" cy="336" r="330" fill="url(#glow)"/>
+  <circle cx="920" cy="330" r="46" fill="#f2653a" opacity=".9"/>
+  <rect x="0" y="300" width="1280" height="140" fill="url(#mist)"/>
+
+  <!-- far ridge -->
+  <path d="M0 360 L120 236 L228 306 L368 176 L488 300 L610 236 L738 330 L876 196 L1012 312 L1138 252 L1280 344 L1280 470 L0 470Z" fill="#132230"/>
+  <!-- mid ridge -->
+  <path d="M0 470 L168 322 L318 424 L470 296 L628 436 L782 352 L936 444 L1090 334 L1280 452 L1280 560 L0 560Z" fill="#193040"/>
+  <path d="M0 560 L210 420 L410 530 L642 436 L862 540 L1082 442 L1280 540 L1280 650 L0 650Z" fill="#0f1d29"/>
+
+  <!-- road -->
+  <path d="M470 800 C560 660 640 540 682 416 L706 416 C760 548 850 676 990 800Z" fill="url(#road)"/>
+  <path d="M470 800 C560 660 640 540 682 416" fill="none" stroke="#cfd6d8" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M990 800 C850 676 760 548 706 416" fill="none" stroke="#cfd6d8" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M724 800 C724 700 706 540 694 416" fill="none" stroke="#f2653a" stroke-width="5" stroke-dasharray="34 30" stroke-linecap="round"/>
+
+  <!-- guard rail posts -->
+  <g stroke="#d5dde0" stroke-opacity=".28" stroke-width="3">
+    <line x1="438" y1="690" x2="438" y2="736"/>
+    <line x1="330" y1="770" x2="330" y2="800"/>
+    <line x1="1040" y1="690" x2="1040" y2="736"/>
+    <line x1="1160" y1="770" x2="1160" y2="800"/>
+  </g>
+
+  <!-- car silhouette -->
+  <g transform="translate(650 636)">
+    <ellipse cx="44" cy="96" rx="120" ry="26" fill="#000" opacity=".55"/>
+    <path d="M4 70 L22 44 L56 36 L80 16 L118 16 L142 40 L170 48 L182 70 L176 92 L10 92Z" fill="#0a0c10" stroke="#3a4350" stroke-width="2"/>
+    <path d="M78 22 L112 22 L130 42 L70 42Z" fill="#1b2836"/>
+    <rect x="28" y="66" width="34" height="10" fill="#f2653a"/>
+    <rect x="142" y="66" width="34" height="10" fill="#f2653a"/>
+    <circle cx="28" cy="62" r="34" fill="url(#lamp)" opacity=".8"/>
+    <circle cx="176" cy="62" r="34" fill="url(#lamp)" opacity=".8"/>
+  </g>
+
+  <!-- rain -->
+  <g stroke="#cfe2ea" stroke-opacity=".14" stroke-width="1.5" stroke-linecap="round">
+    <line x1="110" y1="60" x2="86" y2="130"/><line x1="250" y1="140" x2="228" y2="204"/>
+    <line x1="410" y1="40" x2="388" y2="104"/><line x1="560" y1="120" x2="538" y2="184"/>
+    <line x1="740" y1="70" x2="718" y2="134"/><line x1="900" y1="110" x2="878" y2="174"/>
+    <line x1="1080" y1="50" x2="1058" y2="114"/><line x1="1200" y1="170" x2="1178" y2="234"/>
+    <line x1="180" y1="270" x2="158" y2="334"/><line x1="1010" y1="260" x2="988" y2="324"/>
+    <line x1="340" y1="330" x2="318" y2="394"/><line x1="1130" y1="360" x2="1108" y2="424"/>
+  </g>
+
+</svg>

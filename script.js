@@ -1,141 +1,300 @@
-document.getElementById('year').textContent=new Date().getFullYear();
-const statusEl=document.querySelector('#status'),grid=document.querySelector('#projects-grid');
-const pinned=new Set(['Online_C-compiler','nids-robustness-study']);
-const featured={
- 'Online_C-compiler':{title:'C Forge — Online C Compiler',category:'Web application · React / JavaScript',description:'A browser-based workspace for writing C programs, compiling them, and inspecting program output. The repository contains the source code for the project.',features:[['Code in browser','Write C programs in a dedicated editor.'],['Compile & run','Execute supported programs and inspect results.'],['Readable output','Review compiler messages and program output.']],demo:'https://jithendra54.github.io/Online_C-compiler/',repo:'https://github.com/Jithendra54/Online_C-compiler',live:true},
- 'nids-robustness-study':{title:'Network Intrusion Detection Robustness',category:'Cybersecurity research · Python / machine learning',description:'An offline research project exploring feature-space robustness of supervised network intrusion classifiers using the UNSW-NB15 dataset. The repository documents experimental design, limitations, and preliminary results.',features:[['Model evaluation','Compare baseline intrusion-detection classifiers.'],['Robustness study','Test a constrained feature-space evasion scenario offline.'],['Reproducible workflow','Review configuration, evaluation scripts, and recorded results.']],repo:'https://github.com/Jithendra54/nids-robustness-study',live:false}
-};
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function safeRepoUrl(v){try{const u=new URL(v);return u.hostname==='github.com'?u.href:'https://github.com/Jithendra54'}catch{return 'https://github.com/Jithendra54'}}
-function card(repo){const info=featured[repo.name];const topics=(repo.topics||[]).slice(0,3);const tags=topics.length?topics:[repo.language||'Project'];const title=info?info.title:repo.name.replace(/[-_]/g,' ');const desc=info?info.description:(repo.description||'Project repository. Open the project preview to learn more, or inspect the source code.');return '<article class="card"><div class="label">'+esc(repo.language||'Project')+(repo.stargazers_count?' · ★ '+repo.stargazers_count:'')+'</div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><div class="meta">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="project-actions"><button class="button project-preview-btn" type="button" data-preview="'+esc(repo.name)+'">Explore project ↗</button><a class="button" href="'+safeRepoUrl(repo.html_url)+'" target="_blank" rel="noreferrer">Source code</a></div></article>'}
-function openPreview(name,repo){const info=featured[name]||{title:repo.name.replace(/[-_]/g,' '),category:(repo.language||'Project')+' · GitHub repository',description:repo.description||'Explore this project repository and its source files.',features:[['Source code','Browse the implementation and project structure.'],['Documentation','Read the README and setup instructions.'],['Project activity','Review commits and repository updates.']],repo:safeRepoUrl(repo.html_url),live:false};const modal=document.querySelector('#preview-modal'),content=document.querySelector('#preview-content');document.querySelector('#preview-title')?.removeAttribute('id');document.querySelector('.preview-window').setAttribute('aria-labelledby','preview-title');document.querySelector('#preview-url').textContent=info.live?'Live demo preview': 'Project overview';
-content.className='preview-content';content.innerHTML='<div class="label">'+esc(info.category)+'</div><h3 id="preview-title">'+esc(info.title)+'</h3><p>'+esc(info.description)+'</p><div class="preview-feature-grid">'+info.features.map(f=>'<div class="preview-feature"><strong>'+esc(f[0])+'</strong><span>'+esc(f[1])+'</span></div>').join('')+'</div><div class="buttons"><a class="button primary" href="'+info.repo+'" target="_blank" rel="noreferrer">Open source repository ↗</a>'+(info.live?'<button class="button" id="load-demo" type="button">Try embedded live demo ↓</button>':'')+'</div><div id="demo-slot"></div>';
-modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');modal.querySelector('[data-close-preview]').focus?.();const load=document.querySelector('#load-demo');if(load)load.addEventListener('click',()=>{const slot=document.querySelector('#demo-slot');slot.innerHTML='<div class="preview-live"><p class="live-notice">Attempting to load the hosted demo. If embedding is blocked or the page is unavailable, open the project repository for source and setup instructions.</p><iframe title="C Forge live demo" src="'+info.demo+'" loading="lazy" referrerpolicy="no-referrer"></iframe><div class="frame-fallback">If the preview does not load, <a href="'+info.demo+'" target="_blank" rel="noreferrer">open the demo in a new tab ↗</a>.</div></div>';load.disabled=true;load.textContent='Demo loaded below';})}
-function closePreview(){const m=document.querySelector('#preview-modal');m.classList.remove('is-open');m.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-preview]');if(b){const repo={name:b.dataset.preview,html_url:'https://github.com/Jithendra54/'+b.dataset.preview,language:'Project'};openPreview(b.dataset.preview,repo)}if(e.target.closest('[data-close-preview]'))closePreview()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePreview()});
-fetch('https://api.github.com/users/Jithendra54/repos?type=owner&sort=updated&per_page=100').then(r=>{if(!r.ok)throw Error('GitHub API unavailable');return r.json()}).then(repos=>{const selected=repos.filter(r=>!r.fork&&!r.archived).sort((a,b)=>(Number(pinned.has(b.name))-Number(pinned.has(a.name)))||new Date(b.pushed_at)-new Date(a.pushed_at)).slice(0,6);if(!selected.length)throw Error('No public projects');grid.innerHTML=selected.map(card).join('');statusEl.textContent='Live from GitHub · '+selected.length+' public projects. Use Explore project for an interactive overview.'}).catch(()=>{statusEl.textContent='Showing selected projects. Visit GitHub for the latest repositories.';grid.querySelectorAll('.card').forEach(card=>{const link=card.querySelector('a[href*="github.com"]');if(link){const m=link.href.match(/github\.com\/Jithendra54\/([^/]+)/);if(m){const btn=document.createElement('button');btn.className='button project-preview-btn';btn.type='button';btn.dataset.preview=m[1];btn.textContent='Explore project ↗';link.parentNode.insertBefore(btn,link)}}})});
-
-
-/* UI polish: scroll reveals, progress indicator, tilt, magnetic hover, and back-to-top */
+/* Jithendra Vishnu — Portfolio */
 (() => {
+  'use strict';
+
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const progress = document.getElementById('scroll-progress-bar');
-  const topButton = document.getElementById('back-to-top');
+  const linkedin = 'https://www.linkedin.com/in/jithendra-vishnu-a48143313';
+  const linkedinCerts = linkedin + '/details/certifications/';
+
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  function safeUrl(value, fallback = 'https://github.com/Jithendra54') {
+    try {
+      const url = new URL(value);
+      return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Selected work — curated from repository READMEs, enriched with live GitHub API
+     ------------------------------------------------------------------------ */
+
+  const projects = [
+    {
+      repo: 'car-game',
+      title: 'Apex Neon — 3D Street Racing',
+      meta: 'Android game · 2026',
+      desc: 'Neon-soaked 3D street racing, natively on Android.',
+      tags: ['Kotlin', 'Jetpack Compose', 'OpenGL ES 3.0'],
+      cover: './assets/car_hero.jpg',
+      coverAlt: 'Apex Neon hypercar racing through a neon-lit city at night',
+      featured: true,
+      demo: { label: 'Download APK', url: 'https://github.com/Jithendra54/car-game/releases/latest/download/apex-neon-android.apk' },
+      repoUrl: 'https://github.com/Jithendra54/car-game'
+    },
+    {
+      repo: 'Online_C-compiler',
+      title: 'C Forge — Online C Compiler',
+      meta: 'Web app · 2025',
+      desc: 'Write, compile, and run C right in the browser.',
+      tags: ['HTML', 'CSS', 'JavaScript', 'Vite', 'Judge0 CE'],
+      cover: './assets/work-cforge.png',
+      coverAlt: 'C Forge online C compiler interface',
+      featured: true,
+      demo: { label: 'Live demo', url: 'https://jithendra54.github.io/Online_C-compiler/' },
+      repoUrl: 'https://github.com/Jithendra54/Online_C-compiler'
+    },
+    {
+      repo: 'mountain-pass',
+      title: 'Mountain Pass',
+      meta: 'Web 3D · 2026',
+      desc: 'A monsoon hill-road driving game in your browser.',
+      tags: ['Three.js', 'JavaScript', 'ES Modules'],
+      cover: './assets/work-mountain-pass.svg',
+      coverAlt: 'Mountain Pass — hill road winding through misty mountains',
+      demo: { label: 'Play online', url: 'https://jithendra54.github.io/mountain-pass/' },
+      repoUrl: 'https://github.com/Jithendra54/mountain-pass'
+    },
+    {
+      repo: 'Ai-Medical-Chatbot',
+      title: 'CareGuide — Health Info Chatbot',
+      meta: 'Python · AI · 2025',
+      desc: 'Trusted health answers, with sources attached.',
+      tags: ['Python', 'Streamlit', 'MedlinePlus API'],
+      cover: './assets/work-careguide.svg',
+      coverAlt: 'CareGuide chat window with cited health sources',
+      repoUrl: 'https://github.com/Jithendra54/Ai-Medical-Chatbot'
+    },
+    {
+      repo: 'block-runner-arena',
+      title: 'Block Runner Arena',
+      meta: 'Browser game · 2025',
+      desc: 'A fast offline runner you can install as an app.',
+      tags: ['React', 'TypeScript', 'Vite', 'Canvas'],
+      cover: './assets/work-block-runner.svg',
+      coverAlt: 'Block Runner Arena — jumping block on a neon grid',
+      repoUrl: 'https://github.com/Jithendra54/block-runner-arena'
+    },
+    {
+      repo: 'nids-robustness-study',
+      title: 'NIDS Robustness Study',
+      meta: 'Research · 2025',
+      desc: 'How easily can evasion fool an intrusion detector?',
+      tags: ['Python', 'scikit-learn', 'UNSW-NB15'],
+      cover: './assets/work-nids.svg',
+      coverAlt: 'Chart showing intrusion-detection accuracy falling under query-limited evasion',
+      repoUrl: 'https://github.com/Jithendra54/nids-robustness-study'
+    }
+  ];
+
+  function renderWork(items) {
+    const list = $('#work-list');
+    if (!list) return;
+    list.innerHTML = items.map((project, index) => {
+      const num = String(index + 1).padStart(2, '0');
+      const tags = (project.tags || []).map(tag => '<span>' + esc(tag) + '</span>').join('');
+      const primaryUrl = project.demo ? project.demo.url : project.repoUrl;
+      const actions = (project.demo
+        ? '<a class="card-btn primary" href="' + esc(safeUrl(project.demo.url)) + '" target="_blank" rel="noreferrer">' + esc(project.demo.label) + ' <span aria-hidden="true">↗</span></a>'
+        : '') +
+        '<a class="card-btn" href="' + esc(safeUrl(project.repoUrl)) + '" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>';
+      return '<article class="work-card' + (project.featured ? ' featured' : '') + '" data-repo="' + esc(project.repo) + '">' +
+        '<a class="work-cover" href="' + esc(safeUrl(primaryUrl)) + '" target="_blank" rel="noreferrer" aria-label="' + esc(project.title) + '">' +
+          '<img src="' + esc(project.cover) + '" alt="' + esc(project.coverAlt || project.title) + '" loading="lazy" decoding="async">' +
+          '<span class="work-index">' + num + '</span>' +
+          (project.featured ? '<span class="work-flag">Featured</span>' : '') +
+          '<span class="work-open" aria-hidden="true">Open <span>↗</span></span>' +
+        '</a>' +
+        '<div class="work-body">' +
+          '<p class="work-meta">' + esc(project.meta) + '</p>' +
+          '<h3>' + esc(project.title) + '</h3>' +
+          '<p class="work-desc">' + esc(project.desc) + '</p>' +
+          '<div class="work-tags">' + tags + '</div>' +
+          '<div class="work-actions">' + actions + '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    setupReveal($$('.work-card', list));
+  }
+
+  async function syncGitHub() {
+    const statusEl = $('#status');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch('https://api.github.com/users/Jithendra54/repos?type=owner&sort=updated&per_page=100', { signal: controller.signal });
+      if (!response.ok) throw new Error('GitHub API unavailable');
+      const repos = await response.json();
+      const publicRepos = repos.filter(repo => !repo.fork && !repo.archived);
+      const byName = new Map(publicRepos.map(repo => [repo.name, repo]));
+
+      projects.forEach(project => {
+        const repo = byName.get(project.repo);
+        if (!repo || !repo.stargazers_count) return;
+        const card = $(`.work-card[data-repo="${project.repo}"] .work-tags`);
+        if (card && !card.querySelector('.star-count')) {
+          const star = document.createElement('span');
+          star.className = 'star-count';
+          star.textContent = '★ ' + repo.stargazers_count;
+          card.appendChild(star);
+        }
+      });
+
+      if (statusEl) statusEl.textContent = 'Synced with GitHub · ' + publicRepos.length + ' public repositories';
+    } catch {
+      if (statusEl) statusEl.textContent = 'Selected projects · GitHub API unavailable right now';
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Credentials — verified against public LinkedIn profile
+     ------------------------------------------------------------------------ */
+
+  const credentials = [
+    { name: 'CS50 — Introduction to Computer Science', issuer: 'Harvard University', date: 'Mar 2026', url: 'https://cs50.harvard.edu/certificates/61323837-6f53-473e-9f99-9c38b938a0a5', label: 'Verify ↗' },
+    { name: 'Indian Space Academy', issuer: 'ISRO · ISTRAC', date: 'Feb 2026', url: linkedinCerts, label: 'LinkedIn ↗' },
+    { name: 'Google Analytics Individual Qualification', issuer: 'Google Skillshop', date: 'Nov 2025', url: 'https://skillshop.credential.net/392e1cd7-fc14-4611-97da-afb46b709d7d#acc.EbHrqyXM', label: 'Verify ↗' },
+    { name: 'Legacy Responsive Web Design V8', issuer: 'freeCodeCamp', date: 'Nov 2025', url: 'https://www.freecodecamp.org/certification/fcc-8d0cccc0-5340-4566-b1c1-f0e9635b9d0a/responsive-web-design', label: 'Verify ↗' },
+    { name: 'IIT Ropar Workshop', issuer: 'Indian Institute of Technology, Ropar', date: 'Oct 2025', url: linkedinCerts, label: 'LinkedIn ↗' },
+    { name: 'Corizo Training Certificate', issuer: 'Corizo Edutech', date: 'Jul 2025', url: 'https://credentials.corizo.in/credential/c5e9d41d-8e21-4e39-9624-88fdabc5b29d', label: 'Verify ↗' },
+    { name: 'Deloitte Australia — Data Analytics Job Simulation', issuer: 'Forage', date: 'Jul 2025', url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_LkkYyxWHSeLLZwhmS_1753903198269_completion_certificate.pdf', label: 'Verify ↗' },
+    { name: 'Introduction to MongoDB', issuer: 'MongoDB', date: 'Apr 2025', url: 'https://learn.mongodb.com/c/zMJZuOL5ST6dZtOXyBWy6Q', label: 'Verify ↗' },
+    { name: 'Microsoft IT Support Specialist', issuer: 'Microsoft · Coursera', date: '—', url: 'https://coursera.org/account/accomplishments/professional-cert/certificate/L3SZTQ0O37XN', label: 'Verify ↗' }
+  ];
+
+  const certTable = $('#cert-table');
+  if (certTable) {
+    certTable.innerHTML = credentials.map(item =>
+      '<div class="cert-row">' +
+        '<span class="cert-name">' + esc(item.name) + '</span>' +
+        '<span class="cert-issuer">' + esc(item.issuer) + '</span>' +
+        '<span class="cert-date">' + esc(item.date) + '</span>' +
+        '<a class="cert-link" href="' + esc(safeUrl(item.url, linkedinCerts)) + '" target="_blank" rel="noreferrer">' + esc(item.label) + '</a>' +
+      '</div>'
+    ).join('');
+  }
+
+  /* ------------------------------------------------------------------------
+     Scroll reveals
+     ------------------------------------------------------------------------ */
+
+  const revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' })
+    : null;
+
+  function setupReveal(elements) {
+    if (reduceMotion || !revealObserver) return;
+    elements.forEach((el, index) => {
+      if (el.classList.contains('reveal')) return;
+      el.classList.add('reveal');
+      if (el.matches('.column, .work-card, .stack-col')) {
+        el.style.transitionDelay = ((index % 4) * 70) + 'ms';
+      }
+      revealObserver.observe(el);
+    });
+  }
+
+  setupReveal($$('.section-head, .column, .work-card, .row, .stack-col, .cert-row, .footer .wrap > *'));
+
+  /* ------------------------------------------------------------------------
+     Hero spotlight (pointer-aware glow)
+     ------------------------------------------------------------------------ */
+
+  const hero = $('.hero');
+  if (hero && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    let heroTick = false;
+    hero.addEventListener('pointermove', event => {
+      if (heroTick) return;
+      heroTick = true;
+      window.requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+        hero.style.setProperty('--my', ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
+        heroTick = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     Navigation & scroll UI
+     ------------------------------------------------------------------------ */
+
+  const navToggle = $('#nav-toggle');
+  const navLinks = $('#nav-links');
+
+  function closeNav() {
+    if (!navLinks || !navLinks.classList.contains('open')) return;
+    navLinks.classList.remove('open');
+    navToggle?.setAttribute('aria-expanded', 'false');
+  }
+
+  navToggle?.addEventListener('click', event => {
+    event.stopPropagation();
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  navLinks?.addEventListener('click', event => {
+    if (event.target.closest('a')) closeNav();
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('header')) closeNav();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeNav();
+  });
+
+  const progressBar = $('#scroll-progress-bar');
   let ticking = false;
-  const updateScrollUI = () => {
+  function updateScrollUI() {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const amount = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-    if (progress) progress.style.width = amount + '%';
-    if (topButton) topButton.classList.toggle('visible', window.scrollY > 480);
+    const amount = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+    if (progressBar) progressBar.style.width = amount + '%';
     ticking = false;
-  };
+  }
   window.addEventListener('scroll', () => {
-    if (!ticking) { window.requestAnimationFrame(updateScrollUI); ticking = true; }
+    if (!ticking) {
+      window.requestAnimationFrame(updateScrollUI);
+      ticking = true;
+    }
   }, { passive: true });
   updateScrollUI();
-  topButton?.addEventListener('click', () => window.scrollTo({top: 0, behavior: reduceMotion ? 'auto' : 'smooth'}));
 
-  const revealTargets = 'section, .hero-copy, .portrait-wrap, .card, .contact-panel, .chips, .about';
-  const targets = document.querySelectorAll(revealTargets);
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    targets.forEach((el, i) => {
-      el.classList.add('reveal-ready');
-      if (el.matches('.card')) el.style.setProperty('--reveal-delay', (i % 4) * 65 + 'ms');
-    });
-    const observer = new IntersectionObserver(entries => {
+  const spyLinks = $$('.links a[href^="#"]');
+  const spySections = spyLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && spySections.length) {
+    const spyObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
+        if (entry.target === hero) {
+          if (entry.isIntersecting) spyLinks.forEach(link => link.classList.remove('active'));
+          return;
         }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    targets.forEach(el => observer.observe(el));
-  }
-
-  document.querySelectorAll('.card').forEach(card => {
-    if (!reduceMotion) {
-      card.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' || window.innerWidth < 850) return;
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        card.style.setProperty('--pointer-x', (x * 100) + '%');
-        card.style.setProperty('--pointer-y', (y * 100) + '%');
-      });
-    }
-  });
-
-  const navLinks = [...document.querySelectorAll('.links a[href^="#"]')];
-  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        spyLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
       });
-    }, { rootMargin: '-25% 0px -65% 0px' });
-    sections.forEach(section => navObserver.observe(section));
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    spySections.forEach(section => spyObserver.observe(section));
+    if (hero) spyObserver.observe(hero);
   }
 
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('pointerdown', () => el.classList.add('is-pressed'));
-    ['pointerup','pointerleave','blur'].forEach(ev => el.addEventListener(ev, () => el.classList.remove('is-pressed')));
-  });
-})();
-
-
-/* Extra micro-interactions: button ripples, card tilt, header state, and gentle pointer parallax */
-(() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const header = document.querySelector('header');
-  const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
-  window.addEventListener('scroll', updateHeader, {passive:true});
-  updateHeader();
-
-  if (!reduced) {
-    document.querySelectorAll('.button, .back-to-top').forEach(button => {
-      button.addEventListener('pointerdown', event => {
-        if (event.pointerType === 'touch' || event.pointerType === 'mouse') {
-          const rect = button.getBoundingClientRect();
-          const ripple = document.createElement('span');
-          ripple.className = 'ripple';
-          const size = Math.max(rect.width, rect.height) * 1.15;
-          ripple.style.width = ripple.style.height = size + 'px';
-          ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
-          ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
-          button.querySelectorAll('.ripple').forEach(old => old.remove());
-          button.appendChild(ripple);
-          ripple.addEventListener('animationend', () => ripple.remove(), {once:true});
-        }
-      });
-    });
-
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('pointermove', event => {
-        if (event.pointerType !== 'mouse' || window.innerWidth < 900) return;
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-        const rotateY = (x - .5) * 3.5;
-        const rotateX = (.5 - y) * 3.5;
-        card.style.transform = 'perspective(900px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-4px)';
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-
-    const hero = document.querySelector('.hero');
-    const heroCopy = document.querySelector('.hero-copy');
-    hero?.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || window.innerWidth < 900 || !heroCopy) return;
-      const rect = hero.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      heroCopy.style.setProperty('--hero-x', (x * 5).toFixed(2) + 'px');
-      heroCopy.style.setProperty('--hero-y', (y * 4).toFixed(2) + 'px');
-      heroCopy.style.translate = (x * 2).toFixed(2) + 'px ' + (y * 2).toFixed(2) + 'px';
-    });
-    hero?.addEventListener('pointerleave', () => { if (heroCopy) heroCopy.style.translate = ''; });
-  }
+  renderWork(projects);
+  syncGitHub();
 })();
