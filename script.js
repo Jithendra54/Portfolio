@@ -74,17 +74,8 @@
       tags: ['Python', 'Streamlit', 'MedlinePlus API'],
       cover: './assets/work-careguide.svg',
       coverAlt: 'CareGuide chat window with cited health sources',
+      demo: { label: 'Live demo', url: 'https://ai-medical-chatbot-1-q8aw.onrender.com/' },
       repoUrl: 'https://github.com/Jithendra54/Ai-Medical-Chatbot'
-    },
-    {
-      repo: 'block-runner-arena',
-      title: 'Block Runner Arena',
-      meta: 'Browser game · 2025',
-      desc: 'A fast offline runner you can install as an app.',
-      tags: ['React', 'TypeScript', 'Vite', 'Canvas'],
-      cover: './assets/work-block-runner.svg',
-      coverAlt: 'Block Runner Arena — jumping block on a neon grid',
-      repoUrl: 'https://github.com/Jithendra54/block-runner-arena'
     },
     {
       repo: 'nids-robustness-study',
@@ -94,6 +85,8 @@
       tags: ['Python', 'scikit-learn', 'UNSW-NB15'],
       cover: './assets/work-nids.svg',
       coverAlt: 'Chart showing intrusion-detection accuracy falling under query-limited evasion',
+      featured: true,
+      links: [{ label: 'Dataset', url: 'https://research.unsw.edu.au/projects/unsw-nb15-dataset' }],
       repoUrl: 'https://github.com/Jithendra54/nids-robustness-study'
     }
   ];
@@ -108,6 +101,9 @@
       const actions = (project.demo
         ? '<a class="card-btn primary" href="' + esc(safeUrl(project.demo.url)) + '" target="_blank" rel="noreferrer">' + esc(project.demo.label) + ' <span aria-hidden="true">↗</span></a>'
         : '') +
+        (project.links || []).map(link =>
+          '<a class="card-btn" href="' + esc(safeUrl(link.url)) + '" target="_blank" rel="noreferrer">' + esc(link.label) + ' <span aria-hidden="true">↗</span></a>'
+        ).join('') +
         '<a class="card-btn" href="' + esc(safeUrl(project.repoUrl)) + '" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>';
       return '<article class="work-card' + (project.featured ? ' featured' : '') + '" data-repo="' + esc(project.repo) + '">' +
         '<a class="work-cover" href="' + esc(safeUrl(primaryUrl)) + '" target="_blank" rel="noreferrer" aria-label="' + esc(project.title) + '">' +
@@ -151,6 +147,8 @@
         }
       });
 
+      const repoCountEl = $('#repo-count');
+      if (repoCountEl) repoCountEl.textContent = String(publicRepos.length).padStart(2, '0');
       if (statusEl) statusEl.textContent = 'Synced with GitHub · ' + publicRepos.length + ' public repositories';
     } catch {
       if (statusEl) statusEl.textContent = 'Selected projects · GitHub API unavailable right now';
