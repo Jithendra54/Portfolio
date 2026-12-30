@@ -216,28 +216,10 @@
   setupReveal($$('.section-head, .column, .work-card, .row, .stack-col, .cert-row, .footer .wrap > *'));
 
   /* ------------------------------------------------------------------------
-     Hero spotlight (pointer-aware glow)
-     ------------------------------------------------------------------------ */
-
-  const hero = $('.hero');
-  if (hero && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-    let heroTick = false;
-    hero.addEventListener('pointermove', event => {
-      if (heroTick) return;
-      heroTick = true;
-      window.requestAnimationFrame(() => {
-        const rect = hero.getBoundingClientRect();
-        hero.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
-        hero.style.setProperty('--my', ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
-        heroTick = false;
-      });
-    }, { passive: true });
-  }
-
-  /* ------------------------------------------------------------------------
      Navigation & scroll UI
      ------------------------------------------------------------------------ */
 
+  const hero = $('.hero');
   const navToggle = $('#nav-toggle');
   const navLinks = $('#nav-links');
 

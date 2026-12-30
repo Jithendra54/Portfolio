@@ -1,6 +1,6 @@
 # Jithendra Vishnu — Portfolio
 
-A dark editorial portfolio for my work as a software developer: web apps, 3D browser games, an Android racing game, AI tooling, and security research.
+A clean, modern portfolio for my work as a software developer: web apps, 3D browser games, an Android racing game, AI tooling, and security research.
 
 🌐 **Live portfolio:** [jithendra54.github.io/Portfolio](https://jithendra54.github.io/Portfolio/)  
 💻 **GitHub:** [Jithendra54](https://github.com/Jithendra54)  
@@ -33,9 +33,9 @@ I'm a 2026 Computer Science graduate from the Central University of Jammu. I cur
 
 ## Built with
 
-- Semantic HTML5 and hand-written CSS (dark editorial design system, responsive, reduced-motion support)
-- Vanilla JavaScript — project and credential rendering, GitHub API sync, scroll reveals, mobile nav, hero spotlight
-- Space Grotesk, Inter, and IBM Plex Mono via Google Fonts (non-blocking load with system fallbacks)
+- Semantic HTML5 and hand-written CSS (light modern design system: white cards, soft shadows, blue accent; responsive and reduced-motion friendly)
+- Vanilla JavaScript — project and credential rendering, GitHub API sync, scroll reveals, mobile nav
+- Plus Jakarta Sans and Inter via Google Fonts (non-blocking load with system fallbacks)
 - GitHub Pages + GitHub Actions for deployment
 
 ## Run locally
